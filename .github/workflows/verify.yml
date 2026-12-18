@@ -1,0 +1,41 @@
+name: Reproduce volume study
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
+      - run: python analysis.py
+      - name: Verify the published analysis
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          from math import isclose
+
+          source = Path("report.html").read_text()
+          published = json.loads(source.split('id="study-data">', 1)[1].split("</script>", 1)[0])
+          run = json.loads(Path("results/summary.json").read_text())
+          assert published["audit"] == run["audit"]
+          for cutoff, periods in run["study"].items():
+              for period, stats in periods.items():
+                  for metric in ("gap", "up_gap", "events", "days", "lo", "hi", "capped_gap"):
+                      assert isclose(stats[metric], published["study"][cutoff][period][metric], abs_tol=1e-6)
+          scores = run["model"]["pooled"]
+          assert scores["n"] == 374287
+          for name in ("majority", "price_only", "with_volume"):
+              for metric in ("auc", "accuracy", "brier"):
+                  assert isclose(scores[name][metric], published["model"]["pooled"][name][metric], abs_tol=1e-5)
+          PY
