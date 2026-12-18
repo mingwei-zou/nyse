@@ -1,106 +1,70 @@
-# Stock Price Prediction Project README
+# What follows a surge in trading volume?
 
-## Project Overview
-— This project employs Logistic Regression model to make an estimate of the direction of the stock price going up or down on previous stock (e.g., open price, close price, high, low, and volume). The ultimate aim is to use machine learning algorithms to categorize and make predictions on the stock market movements so users can get to know the stock market trend in the future.
+Across **14,828 matched events**, high-volume stocks moved **1.37%** from open to close in absolute terms the next session. Similar stocks with typical volume moved **0.99%**. The two groups closed up about equally often, at **51.46%** and **51.48%**.
 
-## Project Structure
-- **prices.csv**: CSV file of historical stock data including date, symbol, open price, close price, high, low, and volume.  
-- **stock_price_prediction.py**: The main project code that load data, parse features, learn the model, test the model and outputs visual output.  
-- **actual_vs_predicted_direction.png**: Actual stock direction vs. Predicted stock direction Comparison.  
-- **confusion_matrix.png**: Confusion matrix of model prediction.  
-- **prediction_error_residuals.png**: Residual graph of model’s prediction errors.  
-- **README.md**: This README file.
+[Download the interactive report](https://raw.githubusercontent.com/mingwei-zou/nyse/main/report.html) · [SQL windows](features.sql) · [Matching and intervals](analysis.py) · [Walk-forward test](validation.py) · [Tests](test_analysis.py)
 
-## Project Dependencies
-Python libraries and versions needed to build this project:
+![Year-by-year estimates of differences in absolute intraday moves and the share closing up, with bootstrap intervals](findings.svg)
 
-- `pandas`: For processing and data.
-- `scikit-learn`: For ML models creation and testing.
-- `matplotlib`: For plotting graphs.
-- `seaborn`: For visualizing confusion matrix.
-- `numpy`: For scientific computation.
+**Explore the result.** Save [report.html](report.html) and open it in a browser. Select a year or a volume cutoff. The report contains all results and runs offline. Try 2015 and 2016. The gap in the frequency of up days changes sign, while the gap in move size stays positive.
 
-Install the dependencies using this command:
-```bash
-pip install pandas scikit-learn matplotlib seaborn numpy
+## What the evidence supports
+
+For these historical stocks, unusually heavy volume identified days worth examining for larger moves. It offered little help choosing a direction. The study is descriptive. News, earnings announcements and other factors could affect both volume and subsequent returns.
+
+| Next-session measure | High volume | Matched peers | Gap in percentage points | 95% interval |
+|---|---:|---:|---:|---:|
+| Mean absolute open-to-close return | 1.37% | 0.99% | +0.38 | +0.33 to +0.43 |
+| Share closing above the open | 51.46% | 51.48% | −0.02 | −1.27 to +1.26 |
+
+The **38.1%** relative difference in absolute moves is the ratio of two unrounded averages, minus one. It measures move size. It says nothing about trading profits.
+
+## How the comparison works
+
+1. **Audit the data.** Normalize dates, reject duplicate ticker-days and flag invalid prices or volume. The [source file](New%20York%20Stock%20Exchange/prices.csv) contains 851,264 rows for 501 tickers on 1,762 observed sessions from 2010 through 2016. It has 21 zero-volume rows. Only 467 tickers cover every session.
+2. **Form signals at the close.** SQLite windows partition observations by ticker. Divide today's volume by the prior 20 sessions' mean, excluding today. Require a continuous history, the signal day and an observed next session for the same ticker. This leaves 840,530 observations.
+3. **Find comparable peers.** For each signal date, rank stocks into five groups by their prior 20-session mean absolute intraday return. Match each event at or above 2× volume to the mean of stocks at 0.8–1.2× in its group and date. A peer can serve multiple events. Of 14,964 candidates with outcomes in 2014–2016, 136 lacked a match.
+4. **Measure two outcomes.** Compute the following session's open-to-close return, then measure its absolute size and whether it is positive. Flat days count as non-up. Overnight price changes are outside the study.
+5. **Weight dates equally.** Average matched comparisons within each of 743 dates, then average over dates. Resample blocks of 10 consecutive matched dates with wraparound 2,000 times using seed 47. The intervals are pointwise and do not adjust for trying multiple cutoffs.
+
+### Is the gap driven by extreme returns?
+
+| Check | Gap in mean absolute return |
+|---|---:|
+| Main comparison, at least 2× volume | +0.378 pp |
+| Cap every absolute return at 5% | +0.334 pp |
+| Require five or more matched events per day | +0.375 pp |
+| Give each event equal weight | +0.353 pp |
+| Change threshold to 1.5× / 3× | +0.278 / +0.487 pp |
+
+The gap was positive on 606 of 743 matched dates. These checks share observations and should be read together. The sample may reflect survivorship bias. Corporate actions can distort the raw price and volume history. The repository name does not establish that every ticker traded on the NYSE.
+
+## Can volume improve a directional model?
+
+A separate test uses **all 374,287 eligible outcomes in 2014–2016**, including ordinary-volume days. Fit a model on prior years, score the next year, then expand the training window. Standardization is fit inside each training fold. The first training set covers outcomes in 2010–2013.
+
+| Model | Accuracy | ROC AUC | Brier score |
+|---|---:|---:|---:|
+| Training majority and prior up rate | 51.26% | 0.4965 | 0.24986 |
+| Price features | 51.13% | 0.4976 | 0.24991 |
+| Price features plus volume | 51.11% | 0.5000 | 0.24990 |
+
+The two logistic regressions use the signal day's intraday return, trading range relative to open and prior variability. The second adds log-transformed relative volume and a 2× indicator. Pooled accuracy fell 0.02 percentage points when volume was added. AUC stayed near chance. The baseline probability changes each year, so its pooled AUC can differ from 0.5.
+
+## Reproduce the analysis
+
+Use Python 3.12 and SQLite 3.28 or newer. The historical CSV is included.
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest -v
+python analysis.py
 ```
 
-## Dataset Description
-The `prices.csv` file stores stock key market information. The fields are as follows:
+On Windows, run `.venv\Scripts\activate.bat` from Command Prompt for the activation step. Open `results/report.html` after the run. The same folder contains `events.csv` for the main matches, `daily.csv` for date-level estimates and `summary.json` for the full audit, sensitivity checks and model scores.
 
-- **date**: Date (format: YYYY-MM-DD)
-- **symbol**: Stock identifier (stock code)
-- **open**: Open price
-- **close**: Close price
-- **low**: Lowest price
-- **high**: Highest price
-- **volume**: Trading volume
+### Why the earlier results changed
 
-Each row includes market data from the previous trading day: price, closing price, highest and lowest price, volume.
-
-## Project Flow
-
-### Data Preprocessing
-1. **Date Conversion**: Update date column to datetime type.  
-2. **Missing Values Handling**: Removing missing rows.  
-3. **Feature Engineering**:
-   - Determine the 10-day and 20-day MA10,MA20.  
-   - Determine the daily price change rate (price_change).  
-   - Estimate 7-day volume moving average (volume_MA7).
-
-### Feature and Target Definition
-- **Feature Columns**:  
-  `open`, `low`, `high`, `volume`, `MA10`, `MA20`, `price_change`, `volume_MA7`
-- **Target Column**:  
-  `direction`: Shows whether the stock price is +1 or -1 next day.
-
-### Model Training
-- Classification prediction is made by Logistic Regression.  
-- **GridSearchCV**: Tuning hyperparameters for the model parameters (Regularization parameter C, solver algorithm, and penalty algorithm) using GridSearchCV.
-
-### Model Evaluation and Visualization
-- **Accuracy**: Estimate model prediction accuracy.  
-- **F1 Score**: Determine model accuracy and memory.  
-- **Confusion Matrix**: Observe the classification output (actual vs. expected classifications).  
-- **Residual Plot (Prediction Error)**: Show prediction error of the model and bias.
-
-### Saving Results
-- **Plot of Comparison**: Compare the real-time and predicted stock direction.  
-- **Matrix of Confusion plot**: plot the matrix of confusion.  
-- **Residual Plot**: Display the prediction error.
-
-## How to Use
-1. Save the dataset `prices.csv` in the same folder as `stock_price_prediction.py` and open it.
-2. Run `stock_price_prediction.py` to begin model training and test.
-```bash
-python stock_price_prediction.py
-```
-
-You should see these outputs after you run the script:
-
-- Best Parameters (GrooveSearchCV best hyperparameters).
-- Accuracy and F1 Score.
-- Classification Report: Performance report of the model.
-- Images will be made and saved:  
-  - **actual_vs_predicted_direction.png**: Comparison of actual vs predicted stock direction.  
-  - **confusion_matrix.png**: The confusion matrix plot.  
-  - **prediction_error_residuals.png**: The residual plot.
-
-## Project Output
-
-### Actual vs Predicted Direction Plot
-This plot shows the difference between the stock direction and the predicted stock direction of the test dataset and gives a visual representation of how accurately the model predicts.
-
-### Confusion Matrix
-This confusion matrix describes in a more detailed manner what the model was predicting: True positives (actually forecasted upwards movements), True negatives (actually forecasted downwards movements), False positives and False negatives.
-
-### Residual Plot
-In the residual plot we can see prediction error (the deviation between predicted and real direction) for each prediction, which provides information about the model bias.
-
-## Contributions and Future Improvements
-- **Enhancement to Model**: Currently, the model being used in the project is a very simple logistic regression model but other complex models could be implemented like Support Vector Machines (SVM) or Deep Learning model to gain better prediction.  
-- **Extensions of Features**: There are also technical indicators (RSI, MACD), sentiment, macroeconomic indicators that could be added to increase model precision.
-
-## License
-This is a project licensed under the MIT License.
-
+The [initial analysis](https://github.com/mingwei-zou/nyse/tree/7c89b8db298cf338847187faf490324208145666) sorted the full panel by date before shifting prices. Adjacent rows could refer to different companies. This revision keeps the original data, computes windows by ticker and explicitly defines the next-session outcome. The old figures and Word report are historical artifacts. Their performance metrics are not valid estimates of next-day prediction accuracy.
