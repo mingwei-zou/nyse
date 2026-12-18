@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="466" viewBox="0 0 1080 466" role="img" aria-labelledby="title desc">
+<title id="title">What follows a surge in volume?</title>
+<desc id="desc">The difference in absolute returns is positive in each year. Differences in up-day rates vary in sign. Bars show 95% block bootstrap intervals.</desc>
+<rect width="1080" height="466" fill="#f7f8f5"/>
+<text x="34" y="35" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#00695f" text-anchor="start">NYSE   /   VOLUME STUDY</text>
+<text x="1046" y="35" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#476066" text-anchor="end">14,828 matched events    ·    743 dates    ·    2014–2016</text>
+<path d="M34 52L1046 52" stroke="#132f39" stroke-width="2" stroke-linecap="round"/>
+<text x="34" y="94" font-family="Arial,Helvetica,sans-serif" font-size="35" font-weight="600" fill="#132f39" text-anchor="start">Next session after a volume spike</text>
+<text x="34" y="124" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#476066" text-anchor="start">High-volume stocks minus their matched peers, in percentage points</text>
+<rect x="34" y="148" width="496" height="249" rx="10" fill="white" stroke="#d4ddd9"/>
+<text x="52" y="181" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#132f39" text-anchor="start">Absolute intraday move</text>
+<text x="512" y="181" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#00695f" text-anchor="end">1.37% vs. 0.99%</text>
+<rect x="44" y="197" width="476" height="37" rx="5" fill="#00695f" fill-opacity=".08"/>
+<path d="M154.0 197L154.0 353" stroke="#809696" stroke-width="1.3" stroke-linecap="round"/>
+<text x="154.0" y="379" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#476066" text-anchor="middle">0</text>
+<path d="M292.5 197L292.5 353" stroke="#dce6e3" stroke-width="1.3" stroke-linecap="round"/>
+<text x="292.5" y="379" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#476066" text-anchor="middle">0.3</text>
+<path d="M431.0 197L431.0 353" stroke="#dce6e3" stroke-width="1.3" stroke-linecap="round"/>
+<text x="431.0" y="379" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#476066" text-anchor="middle">0.6</text>
+<text x="54" y="221" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#132f39" text-anchor="start">2014–16</text>
+<path d="M306.75 215L350.82 215" stroke="#00695f" stroke-width="3" stroke-linecap="round"/>
+<circle cx="328.38" cy="215" r="6.3" fill="#00695f" stroke="white" stroke-width="1.6"/>
+<text x="509" y="221" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#00695f" text-anchor="end">+0.38</text>
+<text x="54" y="261" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#132f39" text-anchor="start">2014</text>
+<path d="M263.19 255L318.85 255" stroke="#00695f" stroke-width="3" stroke-linecap="round"/>
+<circle cx="291.27" cy="255" r="6.3" fill="#00695f" stroke="white" stroke-width="1.6"/>
+<text x="509" y="261" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#00695f" text-anchor="end">+0.30</text>
+<text x="54" y="301" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#132f39" text-anchor="start">2015</text>
+<path d="M299.78 295L370.98 295" stroke="#00695f" stroke-width="3" stroke-linecap="round"/>
+<circle cx="334.23" cy="295" r="6.3" fill="#00695f" stroke="white" stroke-width="1.6"/>
+<text x="509" y="301" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#00695f" text-anchor="end">+0.39</text>
+<text x="54" y="341" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#132f39" text-anchor="start">2016</text>
+<path d="M316.94 335L407.39 335" stroke="#00695f" stroke-width="3" stroke-linecap="round"/>
+<circle cx="359.3" cy="335" r="6.3" fill="#00695f" stroke="white" stroke-width="1.6"/>
+<text x="509" y="341" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#00695f" text-anchor="end">+0.44</text>
+<rect x="550" y="148" width="496" height="249" rx="10" fill="white" stroke="#d4ddd9"/>
+<text x="568" y="181" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#132f39" text-anchor="start">Share closing up</text>
+<text x="1028" y="181" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#99491b" text-anchor="end">51.46% vs. 51.48%</text>
+<rect x="560" y="197" width="476" height="37" rx="5" fill="#99491b" fill-opacity=".08"/>
+<path d="M670.0 197L670.0 353" stroke="#dce6e3" stroke-width="1.3" stroke-linecap="round"/>
+<text x="670.0" y="379" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#476066" text-anchor="middle">-5</text>
+<path d="M808.5 197L808.5 353" stroke="#809696" stroke-width="1.3" stroke-linecap="round"/>
+<text x="808.5" y="379" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#476066" text-anchor="middle">0</text>
+<path d="M947.0 197L947.0 353" stroke="#dce6e3" stroke-width="1.3" stroke-linecap="round"/>
+<text x="947.0" y="379" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#476066" text-anchor="middle">5</text>
+<text x="570" y="221" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#132f39" text-anchor="start">2014–16</text>
+<path d="M773.31 215L843.32 215" stroke="#99491b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="807.98" cy="215" r="6.3" fill="#99491b" stroke="white" stroke-width="1.6"/>
+<text x="1025" y="221" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#99491b" text-anchor="end">−0.02</text>
+<text x="570" y="261" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#132f39" text-anchor="start">2014</text>
+<path d="M729.62 255L847.44 255" stroke="#99491b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="787.78" cy="255" r="6.3" fill="#99491b" stroke="white" stroke-width="1.6"/>
+<text x="1025" y="261" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#99491b" text-anchor="end">−0.75</text>
+<text x="570" y="301" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#132f39" text-anchor="start">2015</text>
+<path d="M814.64 295L931.37 295" stroke="#99491b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="874.58" cy="295" r="6.3" fill="#99491b" stroke="white" stroke-width="1.6"/>
+<text x="1025" y="301" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#99491b" text-anchor="end">+2.39</text>
+<text x="570" y="341" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#132f39" text-anchor="start">2016</text>
+<path d="M706.68 335L816.6 335" stroke="#99491b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="762.4" cy="335" r="6.3" fill="#99491b" stroke="white" stroke-width="1.6"/>
+<text x="1025" y="341" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#99491b" text-anchor="end">−1.66</text>
+<text x="34" y="427" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#476066" text-anchor="start">Dots mark the estimated gaps. Lines show 95% block bootstrap intervals. Scales differ by panel.</text>
+<text x="34" y="451" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#476066" text-anchor="start">Volume spike ≥ 2× the prior 20-session mean. Peers trade at 0.8–1.2× on the same date in the same volatility quintile.</text>
+</svg>
