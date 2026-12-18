@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What follows a surge in trading volume? · NYSE equity analysis</title>
+<style>
+:root{--ink:#182f36;--mute:#4e6266;--rule:#cdd6d2;--paper:#f7f8f4;--accent:#006b61;--orange:#9d501d;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;width:92%;margin:auto;padding:25px 0 42px}
+h1,h2,h3,p,fieldset{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:normal;line-height:1.13}
+h1{font-size:clamp(36px,4.7vw,63px);letter-spacing:-.04em;margin:28px 0 12px}
+h2{font-size:clamp(26px,3vw,37px);letter-spacing:-.025em;margin:7px 0 12px}
+h3{font-size:22px;margin-bottom:7px}
+header,.brand,form,.controls,.switch,.stat,.scorehead,footer{display:flex;align-items:center;gap:12px}
+header,.scorehead,footer{justify-content:space-between}
+header{border-bottom:2px solid var(--ink);padding-bottom:15px}
+.micro,legend,footer{font:700 12px/1.4 ui-monospace,"Courier New",monospace;letter-spacing:.09em;text-transform:uppercase}
+.brand svg{width:37px;height:30px;color:var(--accent)}
+header>span,footer{color:var(--mute)}
+.dek{color:var(--mute);font-size:clamp(16px,1.55vw,19px);max-width:880px}
+form{gap:34px;margin:24px 0 18px;border-top:1px solid var(--rule);padding-top:17px}
+fieldset{padding:0;border:0;min-width:0}
+legend{padding:0;margin-bottom:7px;color:var(--mute)}
+.switch{gap:3px;background:#e7ece7;padding:3px;border-radius:7px}
+.switch label{cursor:pointer;position:relative}
+.switch input{opacity:0;position:absolute;inset:0;cursor:pointer;margin:0;width:100%;height:100%}
+.switch span{display:block;text-align:center;border-radius:5px;padding:8px 16px;color:#364e51;font-weight:600;font-size:14px;white-space:nowrap}
+.switch input:checked+span{background:var(--ink);color:white}
+.switch input:focus-visible+span{outline:3px solid #db8b40;outline-offset:2px}
+.switch label:hover span{box-shadow:inset 0 0 0 1px var(--mute)}
+#sample{margin-left:auto;max-width:285px;text-align:right;color:var(--mute);font-size:14px;align-self:end;padding-bottom:3px}
+#sample strong{color:var(--ink)}
+.strip{background:#e0eee8;padding:15px 19px;border-left:4px solid var(--accent);font-size:17px}
+.pair,.notes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pair{margin:16px 0 12px}
+article{--color:var(--accent);--shade:#e8f4f0;padding:23px 25px 20px;background:#fff;border:1px solid var(--rule);border-radius:9px;min-width:0}
+article+article{--color:var(--orange);--shade:#fcf0e5}
+article .micro,.delta,.num{color:var(--color)}
+article h2{font-size:clamp(23px,2.3vw,30px)}
+.stat{align-items:baseline;flex-wrap:wrap;gap:6px 14px}
+.delta{font-size:36px;line-height:1.13;font-weight:600;letter-spacing:-.035em}
+.delta small{font-size:18px;letter-spacing:0;font-weight:500}
+.detail,.caption,.ci{color:var(--mute);font-size:14px}
+.detail{margin:8px 0 16px}
+.row,.axis{display:grid;grid-template-columns:65px minmax(0,1fr) 62px;gap:9px;align-items:center;text-align:left;padding:0 9px}
+.row{font-size:14px;width:100%;color:var(--ink);background:transparent;border-radius:4px;border:0;font-family:inherit;font-variant-numeric:tabular-nums;cursor:pointer}
+.row:focus-visible{outline:2px solid var(--ink)}
+.row:hover{box-shadow:inset 0 0 0 1px var(--rule)}
+.row[aria-pressed=true]{background:var(--shade);font-weight:700}
+.row svg{width:100%;height:37px;display:block;color:var(--color);overflow:visible}
+.num{text-align:right}
+.axis{height:28px;color:var(--mute);font-size:12px}
+.scale{position:relative;height:100%;border-top:1px solid var(--rule)}
+.scale span{position:absolute;top:5px;transform:translateX(-50%)}
+.caption b{color:var(--ink)}
+.study{border-top:2px solid var(--ink);margin-top:33px;padding-top:24px}
+.scorehead .micro{color:var(--accent)}
+.year{font-size:14px;background:var(--ink);color:#fff;padding:4px 10px;border-radius:5px}
+.model{display:grid;grid-template-columns:.9fr 1.25fr;column-gap:42px;margin:11px 0 18px;align-items:start}
+.model p{color:var(--mute);margin-top:10px;max-width:45em}
+table{width:100%;font-size:15px;border-collapse:collapse}
+td,th{padding:12px 10px;border-bottom:1px solid var(--rule);text-align:right}
+thead th{color:var(--mute);font-size:13px}
+th:first-child{text-align:left}
+tbody th{font-weight:500}
+tbody tr:last-child{background:#e0eee8;color:#005b52}
+tbody tr:last-child>*{font-weight:700}
+.notes{gap:21px 39px;margin-top:26px;border-top:1px solid var(--rule);padding:24px 0}
+.notes p{font-size:14px;color:var(--mute)}
+footer{border-top:1px solid var(--rule);font-size:11px;padding-top:17px}
+@media(max-width:1000px){
+form{flex-wrap:wrap;gap:16px 28px}
+#sample{text-align:left;max-width:100%;width:100%;padding:0}
+article{padding:20px 16px}
+.model{grid-template-columns:1fr;row-gap:10px}
+.model p{max-width:none}
+}
+@media(max-width:790px){
+.pair,.notes{grid-template-columns:1fr}
+main{padding-top:17px}
+header{align-items:flex-start}
+header>span{text-align:right}
+.brand{gap:7px}
+.brand svg{flex-shrink:0}
+.strip{font-size:16px}
+td,th{padding:11px 6px}
+.row,.axis{grid-template-columns:56px minmax(0,1fr) 47px;gap:6px;padding:0 6px}
+}
+@media(max-width:510px){
+main{width:93%}
+header .micro,footer{font-size:10px}
+form{display:block}
+fieldset{margin-bottom:13px}
+.switch label{flex-grow:1}
+.switch span{padding:7px 3px;font-size:13px}
+.detail,.ci{font-size:13px}
+.delta{font-size:30px}
+th,td,thead th{font-size:12px;padding:10px 3px}
+.axis,.scorehead .micro{font-size:11px}
+.year{font-size:12px}
+}
+@media print{
+main{width:100%;padding:0}
+body{background:white;font-size:11pt}
+h1{font-size:32pt}
+.pair,.notes{grid-template-columns:1fr 1fr}
+article,.study,.notes,.pair{break-inside:avoid}
+article{padding:10px}
+*{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand micro">
+    <svg viewBox="0 0 41 30" aria-hidden="true" fill="currentColor">
+      <path d="M1 28V18H6V28ZM9 28V13H14V28ZM17 28V17H22V28ZM25 28V2H30V28ZM33 28V10H38V28Z"/>
+    </svg>
+    NYSE &nbsp;/&nbsp; Equity analysis
+  </div>
+  <span class="micro">Mingwei Zou &nbsp;·&nbsp; 2010–2016</span>
+</header>
+<h1>What follows a surge in trading volume?</h1>
+<p class="dek">We compare stocks with unusually high trading volume to similar stocks trading at typical volumes on the same day. We then measure the size and direction of each stock’s next open-to-close move.</p>
+<form id="filters">
+  <fieldset><legend>Outcome year</legend><div class="switch" id="years"></div></fieldset>
+  <fieldset><legend>Volume vs. prior 20 sessions</legend><div class="switch" id="thresholds"></div></fieldset>
+  <p id="sample"></p>
+</form>
+<p id="finding" class="strip" aria-live="polite"></p>
+<div class="pair">
+  <article id="size"></article>
+  <article id="up"></article>
+</div>
+<p class="caption"><b>Reading the plots</b> &nbsp; Dots show the high-volume group minus its matched peers in percentage points (pp). Lines show 95% bootstrap intervals. The dashed line marks zero difference. Each chart has its own scale. Select any row to explore that period.</p>
+<p class="caption" id="sensitivity" style="margin-top:8px"></p>
+<section class="study">
+  <div class="scorehead"><span class="micro">03 &nbsp; / &nbsp; Out-of-sample test</span><span class="year" id="period"></span></div>
+  <div class="model">
+    <div>
+      <h2>Does volume help predict an up day?</h2>
+      <p id="lift"></p>
+      <p class="caption" id="modelnote"></p>
+    </div>
+    <table aria-label="Walk-forward performance on the selected outcome period">
+      <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">ROC AUC</th><th scope="col">Brier score</th></tr></thead>
+      <tbody id="scores"></tbody>
+    </table>
+  </div>
+  <p class="caption">Higher accuracy and ROC AUC are better. AUC measures how well predictions rank up days above other days. A lower Brier score indicates smaller squared errors in predicted probabilities.</p>
+</section>
+<section class="notes" aria-label="Method and limitations">
+  <div><h3>Sample and quality checks</h3><p id="audit"></p></div>
+  <div><h3>How we matched stocks</h3><p>For each ticker, divide daily volume by its average over the preceding 20 sessions. Compare each qualifying event with the mean of peers at 0.8–1.2× volume on the same date, in the same fifth of the distribution of past 20-session mean absolute intraday returns. Drop events with no peers.</p></div>
+  <div><h3>How we measured uncertainty</h3><p>Average matched differences within each date, then give dates equal weight. Resample circular blocks of 10 matched dates 2,000 times to estimate uncertainty. These intervals apply to one comparison at a time. Overlapping volume cutoffs are sensitivity checks.</p></div>
+  <div><h3>How we tested direction</h3><p>Each year, fit logistic regression on earlier years only. The price model uses the day’s intraday return, its trading range and prior variability. The volume model adds log-transformed relative volume and a fixed 2× indicator. An up day closes above its open. A flat close counts with declines.</p></div>
+  <div><h3>What the data cannot tell us</h3><p>Historical coverage varies across tickers. The sample may reflect survivorship bias. Unadjusted prices and volumes can be affected by stock splits. Open-to-close returns omit overnight moves. News and other differences may explain the association, so the comparison cannot establish causation.</p></div>
+  <div><h3>Source and scope</h3><p>The project’s <code>prices.csv</code> contains historical daily bars for the tickers in this sample. The NYSE project title does not imply complete exchange coverage. The 2014–2016 evaluation describes this historical sample only.</p></div>
+</section>
+<footer><span>Mingwei Zou &nbsp; / &nbsp; NYSE</span><span>Python · SQL · Statistical analysis</span></footer>
+</main>
+<!-- STUDY:BEGIN --><script type="application/json" id="study-data">{
+  "audit": {
+    "rows": 851264,
+    "tickers": 501,
+    "dates": 1762,
+    "first": "2010-01-04",
+    "last": "2016-12-30",
+    "invalid": 21,
+    "zero_volume": 21,
+    "full_history": 467,
+    "eligible": 840530
+  },
+  "study": {
+    "1.5": {
+      "all": {
+        "days": 752,
+        "events": 41713,
+        "candidates": 41899,
+        "high": 1.2629558430058319,
+        "normal": 0.9853971041947899,
+        "gap": 0.2775587388110422,
+        "up_high": 51.2653273812252,
+        "up_normal": 51.28225173062805,
+        "up_gap": -0.016924349402850696,
+        "lo": 0.23155631814656036,
+        "hi": 0.33758651373503096,
+        "up_lo": -0.9240439972346255,
+        "up_hi": 0.9576972089149987,
+        "lift_pct": 28.16719651696636,
+        "capped_gap": 0.24231022551268722,
+        "positive_days": 637
+      },
+      "2014": {
+        "days": 250,
+        "events": 14190,
+        "candidates": 14190,
+        "high": 1.1109893440986378,
+        "normal": 0.896088105819371,
+        "gap": 0.21490123827926666,
+        "up_high": 50.45137225247211,
+        "up_normal": 51.28443498170482,
+        "up_gap": -0.8330627292327201,
+        "lo": 0.17158101287236316,
+        "hi": 0.25634507486615754,
+        "up_lo": -2.0043104717204723,
+        "up_hi": 0.3657863615191197,
+        "lift_pct": 23.982154978250026,
+        "capped_gap": 0.20404370313961742,
+        "positive_days": 211
+      },
+      "2015": {
+        "days": 251,
+        "events": 13589,
+        "candidates": 13774,
+        "high": 1.2603289565585278,
+        "normal": 1.0081586372433269,
+        "gap": 0.25217031931520095,
+        "up_high": 51.05047190820439,
+        "up_normal": 50.041002370898234,
+        "up_gap": 1.0094695373061573,
+        "lo": 0.2081353016810112,
+        "hi": 0.2962437285980771,
+        "up_lo": -0.7913528470553987,
+        "up_hi": 2.990594766300352,
+        "lift_pct": 25.01296026235777,
+        "capped_gap": 0.22941795237062482,
+        "positive_days": 214
+      },
+      "2016": {
+        "days": 251,
+        "events": 13934,
+        "candidates": 13935,
+        "high": 1.4169437841415766,
+        "normal": 1.05158875677914,
+        "gap": 0.36535502736243664,
+        "up_high": 52.290895133880575,
+        "up_normal": 52.52132653749255,
+        "up_gap": -0.23043140361198924,
+        "lo": 0.2624072061302032,
+        "hi": 0.5056005261662027,
+        "up_lo": -1.7172206815089779,
+        "up_hi": 1.2955693698771014,
+        "lift_pct": 34.74314697710013,
+        "capped_gap": 0.29331656476338486,
+        "positive_days": 212
+      }
+    },
+    "2": {
+      "all": {
+        "days": 743,
+        "events": 14828,
+        "candidates": 14964,
+        "high": 1.36998708207581,
+        "normal": 0.9922580617737959,
+        "gap": 0.377729020302014,
+        "up_high": 51.46084488165042,
+        "up_normal": 51.47963273645574,
+        "up_gap": -0.018787854805317222,
+        "lo": 0.3308587382237001,
+        "hi": 0.4263221117751977,
+        "up_lo": -1.2703086988190444,
+        "up_hi": 1.257080908332193,
+        "lift_pct": 38.067619186360865,
+        "capped_gap": 0.33420063506939696,
+        "positive_days": 606,
+        "min_5_events_gap": 0.3753821600330956,
+        "event_weighted_gap": 0.35313495385818783,
+        "block_5": [
+          0.33365651790600676,
+          0.4280255724423976
+        ],
+        "block_20": [
+          0.32764961568428097,
+          0.42695397060125745
+        ]
+      },
+      "2014": {
+        "days": 247,
+        "events": 4944,
+        "candidates": 4944,
+        "high": 1.2029495955938554,
+        "normal": 0.9056037507706298,
+        "gap": 0.29734584482322546,
+        "up_high": 50.830834137820965,
+        "up_normal": 51.5788570257045,
+        "up_gap": -0.7480228878835331,
+        "lo": 0.23650480244295846,
+        "hi": 0.35706995698601957,
+        "up_lo": -2.8474927193711412,
+        "up_hi": 1.405849274334298,
+        "lift_pct": 32.83398998405174,
+        "capped_gap": 0.28825170802711547,
+        "positive_days": 199
+      },
+      "2015": {
+        "days": 246,
+        "events": 4841,
+        "candidates": 4977,
+        "high": 1.4035991729596176,
+        "normal": 1.0132124569584764,
+        "gap": 0.3903867160011411,
+        "up_high": 52.609934615289426,
+        "up_normal": 50.224375331107524,
+        "up_gap": 2.385559284181899,
+        "lo": 0.31577044714316965,
+        "hi": 0.46999908460855644,
+        "up_lo": 0.2216077730221258,
+        "up_hi": 4.43577370784061,
+        "lift_pct": 38.529600906509586,
+        "capped_gap": 0.3460657161310282,
+        "positive_days": 209
+      },
+      "2016": {
+        "days": 250,
+        "events": 5043,
+        "candidates": 5043,
+        "high": 1.501945821290314,
+        "normal": 1.0572533961831985,
+        "gap": 0.4446924251071158,
+        "up_high": 50.95259119865315,
+        "up_normal": 52.61677242554062,
+        "up_gap": -1.6641812268874612,
+        "lo": 0.352949008940099,
+        "hi": 0.5488669535948557,
+        "up_lo": -3.675685855399341,
+        "up_hi": 0.2923081736049033,
+        "lift_pct": 42.06110159707262,
+        "capped_gap": 0.3679229352225258,
+        "positive_days": 198
+      }
+    },
+    "3": {
+      "all": {
+        "days": 705,
+        "events": 3929,
+        "candidates": 3952,
+        "high": 1.4968549355852014,
+        "normal": 1.01021274492546,
+        "gap": 0.48664219065974135,
+        "up_high": 51.42559810889707,
+        "up_normal": 51.461045852289594,
+        "up_gap": -0.03544774339252697,
+        "lo": 0.416323062815584,
+        "hi": 0.5599977495720044,
+        "up_lo": -2.152304855194361,
+        "up_hi": 2.2526041245704524,
+        "lift_pct": 48.17224818279727,
+        "capped_gap": 0.43719070968256907,
+        "positive_days": 525
+      },
+      "2014": {
+        "days": 239,
+        "events": 1219,
+        "candidates": 1219,
+        "high": 1.3638455922510646,
+        "normal": 0.9330306806741739,
+        "gap": 0.4308149115768908,
+        "up_high": 52.09905334310318,
+        "up_normal": 51.28722773140229,
+        "up_gap": 0.8118256117008797,
+        "lo": 0.30698987873010014,
+        "hi": 0.5533403773241313,
+        "up_lo": -2.5989374334613293,
+        "up_hi": 4.3207384013663885,
+        "lift_pct": 46.17371330871988,
+        "capped_gap": 0.4138013277508972,
+        "positive_days": 176
+      },
+      "2015": {
+        "days": 236,
+        "events": 1316,
+        "candidates": 1339,
+        "high": 1.5065252045305007,
+        "normal": 1.030143026995758,
+        "gap": 0.4763821775347429,
+        "up_high": 52.569664281137946,
+        "up_normal": 50.49245031927439,
+        "up_gap": 2.077213961863553,
+        "lo": 0.3657770415731713,
+        "hi": 0.592658548846197,
+        "up_lo": -1.697761774048524,
+        "up_hi": 5.710987875755917,
+        "lift_pct": 46.24427531427677,
+        "capped_gap": 0.4406552823452713,
+        "positive_days": 181
+      },
+      "2016": {
+        "days": 230,
+        "events": 1394,
+        "candidates": 1394,
+        "high": 1.6251464555233235,
+        "normal": 1.0699647744361869,
+        "gap": 0.5551816810871365,
+        "up_high": 49.551878901835735,
+        "up_normal": 52.63552879439243,
+        "up_gap": -3.0836498925566973,
+        "lo": 0.4181422742019038,
+        "hi": 0.6870273772581532,
+        "up_lo": -6.999519594088999,
+        "up_hi": 0.8792741005247019,
+        "lift_pct": 51.887846623706565,
+        "capped_gap": 0.45794037547940336,
+        "positive_days": 168
+      }
+    }
+  },
+  "model": {
+    "test_years": [
+      2014,
+      2015,
+      2016
+    ],
+    "features": {
+      "price_only": [
+        "intraday",
+        "range_pct",
+        "prior_move"
+      ],
+      "with_volume": [
+        "intraday",
+        "range_pct",
+        "prior_move",
+        "log1p_rel_volume",
+        "volume_ge_2x"
+      ]
+    },
+    "by_year": {
+      "2014": {
+        "n_train": 466243,
+        "train_end": "2013-12-31",
+        "test_start": "2014-01-02",
+        "test_end": "2014-12-31",
+        "n": 123480,
+        "up_rate": 0.5137026239067055,
+        "majority": {
+          "accuracy": 0.5137026239067055,
+          "auc": 0.5,
+          "brier": 0.24981286700429825
+        },
+        "price_only": {
+          "accuracy": 0.5134596695821185,
+          "auc": 0.49984868486847556,
+          "brier": 0.249850691240386
+        },
+        "with_volume": {
+          "accuracy": 0.5136783284742469,
+          "auc": 0.5008577803225953,
+          "brier": 0.24984985965604706
+        },
+        "lift": {
+          "accuracy_pp": 0.021865889212835388,
+          "auc": 0.0010090954541197572,
+          "brier_reduction": 8.31584338945035e-07
+        }
+      },
+      "2015": {
+        "n_train": 589723,
+        "train_end": "2014-12-31",
+        "test_start": "2015-01-02",
+        "test_end": "2015-12-31",
+        "n": 124768,
+        "up_rate": 0.5025487304437035,
+        "majority": {
+          "accuracy": 0.5025487304437035,
+          "auc": 0.5,
+          "brier": 0.2501322930723517
+        },
+        "price_only": {
+          "accuracy": 0.5032700692485252,
+          "auc": 0.49635103387998675,
+          "brier": 0.25014519576214816
+        },
+        "with_volume": {
+          "accuracy": 0.503622723775327,
+          "auc": 0.5007604480418729,
+          "brier": 0.2501005554344929
+        },
+        "lift": {
+          "accuracy_pp": 0.03526545268017767,
+          "auc": 0.0044094141618861715,
+          "brier_reduction": 4.464032765527648e-05
+        }
+      },
+      "2016": {
+        "n_train": 714491,
+        "train_end": "2015-12-31",
+        "test_start": "2016-01-04",
+        "test_end": "2016-12-30",
+        "n": 126039,
+        "up_rate": 0.5214655781147105,
+        "majority": {
+          "accuracy": 0.5214655781147105,
+          "auc": 0.5,
+          "brier": 0.24962374397795287
+        },
+        "price_only": {
+          "accuracy": 0.5171811899491427,
+          "auc": 0.4981699179896036,
+          "brier": 0.24974585099580193
+        },
+        "with_volume": {
+          "accuracy": 0.5160228183340078,
+          "auc": 0.5007945513698294,
+          "brier": 0.24975725078198788
+        },
+        "lift": {
+          "accuracy_pp": -0.11583716151349899,
+          "auc": 0.002624633380225838,
+          "brier_reduction": -1.1399786185944949e-05
+        }
+      }
+    },
+    "pooled": {
+      "n": 374287,
+      "up_rate": 0.5125986208444322,
+      "majority": {
+        "accuracy": 0.5125986208444322,
+        "auc": 0.4964792490913055,
+        "brier": 0.24985566110225343
+      },
+      "price_only": {
+        "accuracy": 0.5113161825016631,
+        "auc": 0.49755393170467926,
+        "brier": 0.24991355952217004
+      },
+      "with_volume": {
+        "accuracy": 0.5111158015106055,
+        "auc": 0.5000179033679457,
+        "brier": 0.24990224320398643
+      },
+      "lift": {
+        "accuracy_pp": -0.020038099105756935,
+        "auc": 0.002463971663266451,
+        "brier_reduction": 1.1316318183601792e-05
+      }
+    }
+  }
+}</script><!-- STUDY:END -->
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const {audit,study,model} = JSON.parse(get("study-data").textContent);
+const years = {all:"2014–16","2014":"2014","2015":"2015","2016":"2016"};
+const periods = ["all","2014","2015","2016"];
+const fmt = n => n.toLocaleString("en-US");
+const fixed = (n, d=2) => Math.abs(n).toFixed(d);
+const signed = n => (Math.abs(n)<0.005 ? "" : n<0 ? "−" : "+") + fixed(n);
+const pct = n => fixed(n) + "%";
+const form = get("filters");
+function choices(target,name,keys,label,initial) {
+  get(target).innerHTML = keys.map(k =>
+    '<label><input type="radio" name="'+name+'" value="'+k+'" '+(k===initial?'checked':'')+'><span>'+label(k)+'</span></label>'
+  ).join("");
+}
+choices("years","year",periods,y=>years[y],"all");
+choices("thresholds","threshold",["1.5","2","3"],t=>"≥ "+t+"×","2");
+
+function draw(id, title, question, cells, selected, direction) {
+  const rows = periods.map(year => {
+    const s = cells[year];
+    return direction ? [s.up_gap,s.up_lo,s.up_hi] : [s.gap,s.lo,s.hi];
+  });
+  const {high,normal,up_high,up_normal} = cells[selected];
+  const [effect,lo,hi] = rows[periods.indexOf(selected)];
+  const min = Math.min(0,...rows.map(r=>r[1]),...rows.map(r=>r[0]));
+  const max = Math.max(0,...rows.map(r=>r[2]),...rows.map(r=>r[0]));
+  const step = Math.max(0.01,(max-min)/4);
+  const unit = 10**Math.floor(Math.log10(step));
+  const tick = Math.ceil(step/unit*2)*unit/2;
+  const left = Math.floor(min/tick), right = Math.max(left+1,Math.ceil(max/tick));
+  const x = val => (5+90*(val/tick-left)/(right-left))+"%";
+  let labels = "";
+  for (let i=left;i<=right;i++) {
+    if (i===left || i===right || i===0 || (left===0 && i===Math.floor(right/2))) {
+      labels+='<span style="left:'+x(i*tick)+'">'+Number((i*tick).toFixed(3))+'</span>';
+    }
+  }
+  get(id).innerHTML = `
+    <div class="micro">${title}</div><h2>${question}</h2>
+    <div class="stat">
+      <span class="delta">${signed(effect)} <small>pp</small></span>
+      <span class="ci">95% interval &nbsp; ${signed(lo)} to ${signed(hi)}</span>
+    </div>
+    <p class="detail">High volume <b>${pct(direction?up_high:high)}</b> &nbsp;·&nbsp; Matched peers <b>${pct(direction?up_normal:normal)}</b></p>
+    ${rows.map(([gap,l,h],i) => `
+    <button class="row" type="button" data-period="${periods[i]}" aria-pressed="${selected===periods[i]}"
+      aria-label="${years[periods[i]]}, ${signed(gap)} percentage points, interval ${signed(l)} to ${signed(h)}">
+      <span>${years[periods[i]]}</span>
+      <svg aria-hidden="true" stroke="currentColor">
+        <line x1="${x(0)}" x2="${x(0)}" y1="0" y2="100%" stroke="#879997" stroke-dasharray="3 3"/>
+        <line x1="${x(l)}" x2="${x(h)}" y1="50%" y2="50%" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+        <circle cx="${x(gap)}" cy="50%" r="5.2" fill="currentColor" stroke="white" stroke-width="1.3"/>
+      </svg>
+      <span class="num">${signed(gap)}</span>
+    </button>`).join("")}
+    <div class="axis" aria-hidden="true"><span></span><div class="scale">${labels}</div><span></span></div>`;
+}
+function update() {
+  const period = form.elements.year.value;
+  const threshold = form.elements.threshold.value;
+  const group = study[threshold], s = group[period];
+  get("sample").innerHTML = "<strong>"+fmt(s.events)+" of "+fmt(s.candidates)+"</strong> events matched<br>across "+fmt(s.days)+" outcome dates";
+  const change = s.lift_pct>=0 ? "larger" : "smaller";
+  const direction = s.up_lo<=0 && s.up_hi>=0
+    ? "The interval for the difference in up-day rates includes zero."
+    : "The high-volume group rose "+(s.up_gap>0?"more":"less")+" often. The interval for that difference excludes zero.";
+  get("finding").innerHTML = "After volume reached at least "+threshold+"× its recent average, absolute next-session moves were <strong>"+fixed(s.lift_pct,1)+"% "+change+"</strong> than for matched peers. "+direction;
+  draw("size","01 &nbsp; / &nbsp; Magnitude","Mean absolute intraday return",group,period,false);
+  draw("up","02 &nbsp; / &nbsp; Direction","Share of sessions closing up",group,period,true);
+  get("sensitivity").innerHTML = "<b>Outlier check</b> &nbsp; Capping each absolute return at 5% changes the gap in mean moves from "+signed(s.gap)+" to "+signed(s.capped_gap)+" pp.";
+  const m = period==="all" ? model.pooled : model.by_year[period];
+  get("period").textContent = years[period];
+  get("lift").textContent = "Adding volume to the price model changed accuracy by "+signed(m.lift.accuracy_pp)+" pp across "+fmt(m.n)+" out-of-sample observations.";
+  get("modelnote").textContent = "The majority baseline predicts the more common training outcome. This test uses all eligible observations in the selected period, regardless of the volume cutoff above.";
+  get("scores").innerHTML = [["majority","Training majority"],["price_only","Price only"],["with_volume","Price + volume"]].map(([key,label])=>{
+    const row = m[key];
+    return `<tr><th scope="row">${label}</th><td>${pct(row.accuracy*100)}</td><td>${row.auc==null?"—":fixed(row.auc,4)}</td><td>${fixed(row.brier,4)}</td></tr>`;
+  }).join("");
+}
+get("audit").textContent = "The file contains "+fmt(audit.rows)+" rows across "+fmt(audit.tickers)+" tickers and "+fmt(audit.dates)+" trading dates. Only "+fmt(audit.full_history)+" tickers span every date. Checks flagged "+fmt(audit.invalid)+" invalid rows, including "+fmt(audit.zero_volume)+" with no volume. Requiring 20 prior sessions, a signal day and the next session for the same ticker left "+fmt(audit.eligible)+" eligible observations.";
+form.addEventListener("change",update);
+document.querySelector(".pair").addEventListener("click",event=>{
+  const button = event.target.closest("button");
+  if (!button) return;
+  const panel = button.parentElement, period = button.dataset.period;
+  form.elements.year.value=period;
+  update();
+  panel.querySelector('[data-period="'+period+'"]').focus({preventScroll:true});
+});
+update();
+</script>
+</body>
+</html>
